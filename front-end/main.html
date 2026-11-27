@@ -6,7 +6,7 @@
 <title>MedControl</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -21,13 +21,6 @@
 
     /* Fundo da página de cadastro: mais escuro que as outras telas */
     --cadastro-bg: #bcd6d6;
-
-    /* Cor de destaque única das páginas Vacinas, Remédios e Consultas (magenta) */
-    --dest: #b8005c;
-    --dest-dark: #7d003d;
-    --dest-light: #fbe3ee;
-    --dest-line: #f29cc0;
-    --dest-text: #3d0020;
 
     --btn: var(--primary);
     --btn-text: #ffffff;
@@ -528,6 +521,16 @@
     margin-top: 16px;
   }
 
+  /* Foto de perfil (imagem dentro do círculo do avatar) */
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+  }
+  .link-foto { cursor: pointer; }
+
   /* Avatar */
   .avatar {
     width: 170px;
@@ -855,17 +858,17 @@
   .square-btn:hover svg {
     transform: rotate(-8deg);
   }
-  /* Estado ativo: mesma cor magenta de destaque das páginas */
+  /* Estado ativo: cor verde da paleta */
   .square-btn.active {
-    background: var(--dest);
-    border-color: var(--dest-dark);
+    background: var(--green-border);
+    border-color: #2b6a00;
   }
   .square-btn:focus-visible {
     outline: 3px solid var(--primary-light);
     outline-offset: 4px;
   }
 
-  /* Notificação (toast): cor padrão verde-escuro, magenta quando ativada */
+  /* Notificação (toast) */
   .toast {
     position: fixed;
     left: 50%;
@@ -880,7 +883,7 @@
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
     opacity: 0;
     visibility: hidden;
-    transition: opacity .3s ease, transform .3s ease, visibility .3s, background .3s ease;
+    transition: opacity .3s ease, transform .3s ease, visibility .3s;
     z-index: 1200;
     pointer-events: none;
   }
@@ -888,9 +891,6 @@
     opacity: 1;
     visibility: visible;
     transform: translate(-50%, 0);
-  }
-  .toast.on {
-    background: var(--dest);
   }
 
   .status-box {
@@ -963,62 +963,188 @@
     margin-bottom: 18px;
     border-radius: 4px;
   }
-
-  /* ===== Destaque único das páginas Vacinas, Remédios e Consultas (magenta) ===== */
-
-  /* Título maior e mais forte, sem sombra */
-  #vacinas .page-title,
-  #remedios .page-title,
-  #consultas .page-title {
-    font-size: 68px;
-    font-weight: 800;
-    color: var(--dest-dark);
-    letter-spacing: 0.5px;
-    text-shadow: none;
-    margin-top: 8px;
+  /* ===== Área do administrador ===== */
+  #adminTela {
+    background: var(--bg);
+    padding: 0;
   }
-
-  /* Caixas de status (vencidas, pendência e agendadas) com a mesma cor */
-  #vacinas .status-box,
-  #remedios .status-box,
-  #consultas .status-box {
-    background: var(--dest-light);
-    border-color: var(--dest);
-    color: var(--dest-text);
-    font-size: 20px;
-    font-weight: 700;
+  #admBloqueLogin {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--login-bg);
+    padding: 32px 48px;
   }
-  #vacinas .status-box.green ul,
-  #remedios .status-box.green ul,
-  #consultas .status-box.green ul {
-    font-size: 17px;
-    font-weight: 700;
+  .adm-top {
+    background: var(--bar-bg);
+    color: #ffffff;
+    height: 64px;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
-
-  /* Página Remédios: aviso principal e lembretes */
-  #remedios .alert-box {
-    border: 3px solid var(--dest);
-    background: var(--dest-light);
-    color: var(--dest-text);
-    font-size: 24px;
-    font-weight: 700;
-  }
-  #remedios .important-box {
-    background: #ffffff;
-    border: 2px solid var(--dest);
-  }
-  #remedios .important-box h3 {
-    color: var(--dest-dark);
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-  }
-  #remedios .reminder {
-    background: var(--dest-line);
-    border: 3px solid var(--dest-dark);
-    color: var(--dest-text);
+  .adm-top .brand { position: static; transform: none; font-size: 22px; }
+  .adm-top .adm-sub { font-size: 15px; opacity: 0.9; margin-left: 12px; font-weight: 400; }
+  .adm-sair {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-family: inherit;
     font-size: 15px;
-    font-weight: 700;
+    cursor: pointer;
+  }
+  .adm-sair:hover { background: rgba(255, 255, 255, 0.3); }
+
+  .adm-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 24px;
+    padding: 24px 32px 48px;
+    align-items: start;
+  }
+  .adm-card {
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    padding: 22px;
+  }
+  .adm-card h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 14px;
+  }
+  .adm-lista { display: flex; flex-direction: column; gap: 8px; max-height: 70vh; overflow-y: auto; }
+  .adm-usuario {
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--primary-light);
+    border-radius: 8px;
+    padding: 10px 12px;
+    cursor: pointer;
+    color: var(--text);
+    font-family: inherit;
+  }
+  .adm-usuario:hover { background: var(--primary-light); }
+  .adm-usuario.sel { background: var(--primary); color: #ffffff; border-color: var(--primary-dark); }
+  .adm-usuario strong { display: block; font-size: 15px; }
+  .adm-usuario span { font-size: 13px; opacity: 0.85; }
+
+  .adm-aviso { color: var(--label); font-size: 16px; text-align: center; padding: 40px 0; }
+  .adm-abas { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .adm-aba {
+    background: #ffffff;
+    border: 1px solid var(--primary);
+    color: var(--primary-dark);
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .adm-aba.ativa { background: var(--primary); color: #ffffff; }
+
+  .adm-form { display: none; }
+  .adm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+  .adm-grid .span-2 { grid-column: 1 / -1; }
+  .adm-form .field { margin-top: 0; }
+  .adm-form select,
+  .adm-form textarea {
+    font-family: inherit;
+    font-size: 16px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--text);
+    width: 100%;
+  }
+  .adm-form textarea { min-height: 80px; resize: vertical; }
+  .adm-form input { width: 100%; }
+  .adm-btn {
+    margin-top: 18px;
+    height: 44px;
+    padding: 0 22px;
+    font-size: 16px;
+    width: auto;
+  }
+
+  .adm-registros { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .adm-registro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--primary-light);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .adm-registro small { color: var(--label); font-size: 13px; }
+  .adm-registro em {
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 4px;
+  }
+  .adm-excluir {
+    background: #b71c1c;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .adm-vazio { color: var(--label); font-size: 15px; padding: 10px 0; }
+
+  /* Cadastros do administrador exibidos nas telas do usuário */
+  .adm-extra-usuario { margin-top: 36px; display: flex; flex-direction: column; gap: 20px; }
+  .adm-bloco {
+    background: #ffffff;
+    border: 1px solid var(--primary-light);
+    border-radius: 10px;
+    padding: 18px 22px;
+  }
+  .adm-bloco h3 { font-size: 18px; font-weight: 600; color: var(--primary-dark); margin-bottom: 12px; }
+  .adm-item-usuario {
+    font-size: 16px;
+    line-height: 1.5;
+    padding: 10px 0;
+    border-top: 1px solid #e3ecec;
+  }
+  .adm-item-usuario:first-of-type { border-top: none; }
+  .adm-item-usuario em {
+    font-style: normal;
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 4px;
+  }
+  .adm-item-usuario small { color: var(--label); font-size: 14px; }
+
+  @media (max-width: 860px) {
+    .adm-layout { grid-template-columns: 1fr; padding: 16px; }
+    .adm-grid { grid-template-columns: 1fr; }
+    .adm-top { padding: 0 16px; }
+    .adm-top .adm-sub { display: none; }
   }
 </style>
 </head>
@@ -1034,6 +1160,9 @@
         <button class="start-btn" onclick="show('login')">Login</button>
         <button class="start-btn" onclick="show('cadastro')">Cadastro</button>
       </div>
+    </div>
+    <div style="text-align:center;">
+      <button class="link" style="display:inline-block;" onclick="abrirAdmin()">Área do administrador</button>
     </div>
   </section>
 
@@ -1182,17 +1311,9 @@
     <div class="content">
       <h1 class="page-title">Vacinas</h1>
       <div class="page-top">
-        <button class="square-btn bell-btn" data-page="vacinas" aria-label="Notificações de Vacinas" aria-pressed="false">
+        <button class="square-btn bell-btn" aria-label="Notificações" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         </button>
-      </div>
-      <div class="status-box red">Vacinas vencidas:</div>
-      <div class="status-box orange">Vacinas em pendência:</div>
-      <div class="status-box green">
-        Vacinas agendadas:
-        <ul>
-          <li>Vacina contra o HPV<br>(Unidades Básicas de Saúde)</li>
-        </ul>
       </div>
     </div>
   </section>
@@ -1207,18 +1328,9 @@
     <div class="content">
       <h1 class="page-title">Remedios</h1>
       <div class="page-top">
-        <button class="square-btn bell-btn" data-page="remedios" aria-label="Notificações de Medicamentos" aria-pressed="false">
+        <button class="square-btn bell-btn" aria-label="Notificações" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         </button>
-      </div>
-      <div class="alert-box">
-        Seu Carlos, o senhor ainda não tomou o seu remédio da pressão (Losartana) hoje. Por favor, tome-o imediatamente para não perder o horário.
-      </div>
-      <div class="important-box">
-        <h3>IMPORTANTE!!!</h3>
-        <div class="reminder">• Lembrete: Tomar o remédio da pressão hoje, dia 16 de maio, no horário das 08h00.</div>
-        <div class="reminder">• Lembrete: Tomar o anti-inflamatório hoje, dia 16 de maio, no horário das 14h00.</div>
-        <div class="reminder">• Lembrete: Tomar o remédio do colesterol hoje, dia 16 de maio, no horário das 20h00.</div>
       </div>
     </div>
   </section>
@@ -1233,19 +1345,133 @@
     <div class="content">
       <h1 class="page-title">Consultas</h1>
       <div class="page-top">
-        <button class="square-btn bell-btn" data-page="consultas" aria-label="Notificações de Consultas" aria-pressed="false">
+        <button class="square-btn bell-btn" aria-label="Notificações" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         </button>
       </div>
-      <div class="status-box red">Consultas vencidas:</div>
-      <div class="status-box green" style="min-height:190px;">
-        Consultas agendadas:
-        <ul>
-          <li>Sua consulta com o Dr. Renato Alves está confirmada no Centro Médico Vida, no dia 18 de maio (segunda-feira), às 14h30.</li>
-        </ul>
-      </div>
     </div>
   </section>
+
+  <!-- TELA ADMIN: LOGIN E PAINEL NA MESMA TELA -->
+  <section class="screen" id="adminTela">
+  <div id="admBloqueLogin">
+    <button class="back back-abs" onclick="show('inicial')" aria-label="Voltar">
+      <svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M27 10H2M10 2L2 10l8 8"/></svg>
+    </button>
+    <div class="login-card">
+      <h1 class="title" style="margin-top:8px;">Área do<br>administrador</h1>
+      <div class="form-wrap">
+        <div class="field">
+          <label for="admUsuario">Usuário</label>
+          <input id="admUsuario" type="text" autocomplete="username">
+        </div>
+        <div class="field" style="margin-top:28px;">
+          <label for="admSenha">Senha</label>
+          <input id="admSenha" type="password" autocomplete="current-password">
+        </div>
+      </div>
+      <p class="login-error" id="admErro" role="alert"></p>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="loginAdmin()">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="admBloquePainel" style="display:none;">
+    <header class="adm-top">
+      <div>
+        <span class="brand" style="position:static;transform:none;">MedControl</span>
+        <span class="adm-sub">Administrador</span>
+      </div>
+      <button class="adm-sair" onclick="sairAdmin()">Sair</button>
+    </header>
+
+    <div class="adm-layout">
+      <aside class="adm-card">
+        <h2>Usuários</h2>
+        <div class="adm-lista" id="admListaUsuarios"></div>
+      </aside>
+
+      <main class="adm-card">
+        <p class="adm-aviso" id="admAviso">Selecione um usuário na lista para adicionar informações.</p>
+
+        <div id="admConteudo" style="display:none;">
+          <h2 id="admTitulo">Usuário</h2>
+
+          <div class="adm-abas">
+            <button class="adm-aba ativa" data-aba="vacinas" onclick="trocarAdmAba('vacinas')">Vacinas</button>
+            <button class="adm-aba" data-aba="medicamentos" onclick="trocarAdmAba('medicamentos')">Medicamentos</button>
+            <button class="adm-aba" data-aba="consultas" onclick="trocarAdmAba('consultas')">Consultas</button>
+            <button class="adm-aba" data-aba="notificacoes" onclick="trocarAdmAba('notificacoes')">Notificações</button>
+          </div>
+
+          <form class="adm-form" data-form="vacinas" onsubmit="salvarAdm(event, 'vacinas')">
+            <div class="adm-grid">
+              <div class="field"><label>Nome da vacina</label><input name="nome" required></div>
+              <div class="field"><label>Dose</label><input name="dose" placeholder="Ex.: 1ª dose" required></div>
+              <div class="field"><label>Status</label>
+                <select name="status">
+                  <option value="pendente">Pendente</option>
+                  <option value="agendada">Agendada</option>
+                  <option value="aplicada">Aplicada</option>
+                  <option value="vencida">Vencida</option>
+                </select>
+              </div>
+              <div class="field"><label>Data prevista</label><input name="data_prevista" type="date" required></div>
+              <div class="field span-2"><label>Local / unidade</label><input name="local_unidade"></div>
+            </div>
+            <button class="btn adm-btn" type="submit">Adicionar vacina</button>
+          </form>
+
+          <form class="adm-form" data-form="medicamentos" onsubmit="salvarAdm(event, 'medicamentos')">
+            <div class="adm-grid">
+              <div class="field"><label>Nome do medicamento</label><input name="nome" required></div>
+              <div class="field"><label>Dosagem</label><input name="dosagem" placeholder="Ex.: 50 mg" required></div>
+              <div class="field"><label>Horário</label><input name="horario" type="time" required></div>
+              <div class="field"><label>Observações</label><input name="observacoes"></div>
+            </div>
+            <button class="btn adm-btn" type="submit">Adicionar medicamento</button>
+          </form>
+
+          <form class="adm-form" data-form="consultas" onsubmit="salvarAdm(event, 'consultas')">
+            <div class="adm-grid">
+              <div class="field"><label>Profissional</label><input name="profissional" required></div>
+              <div class="field"><label>Especialidade</label><input name="especialidade" required></div>
+              <div class="field"><label>Local</label><input name="local_nome" required></div>
+              <div class="field"><label>Data e hora</label><input name="data_hora" type="datetime-local" required></div>
+              <div class="field"><label>Status</label>
+                <select name="status">
+                  <option value="agendada">Agendada</option>
+                  <option value="realizada">Realizada</option>
+                  <option value="cancelada">Cancelada</option>
+                  <option value="vencida">Vencida</option>
+                </select>
+              </div>
+              <div class="field"><label>Observações</label><input name="observacoes"></div>
+            </div>
+            <button class="btn adm-btn" type="submit">Adicionar consulta</button>
+          </form>
+
+          <form class="adm-form" data-form="notificacoes" onsubmit="salvarAdm(event, 'notificacoes')">
+            <div class="adm-grid">
+              <div class="field"><label>Página do aviso</label>
+                <select name="modulo">
+                  <option value="vacinas">Vacinas</option>
+                  <option value="remedios">Medicamentos</option>
+                  <option value="consultas">Consultas</option>
+                </select>
+              </div>
+              <div class="field span-2"><label>Mensagem</label><textarea name="mensagem" required></textarea></div>
+            </div>
+            <button class="btn adm-btn" type="submit">Enviar aviso</button>
+          </form>
+
+          <div class="adm-registros" id="admRegistros"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
 
 </div>
 
@@ -1268,12 +1494,18 @@
 
     <div class="profile-body">
       <div class="profile-summary">
-        <div class="avatar">
+        <div class="avatar" id="pAvatar" title="Foto de perfil">
           <svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20" fill="#d9c2b0"/><path d="M18 92c4-22 16-32 32-32s28 10 32 32" fill="#d9c2b0"/></svg>
         </div>
         <div>
           <p class="profile-name" id="pNome">-</p>
           <p class="profile-user">Usuário: <span id="pUsuario">-</span></p>
+          <label class="link link-foto" style="margin-top:10px;">
+            Trocar foto de perfil
+            <input type="file" id="pFotoInput" accept="image/*" style="display:none;">
+          </label>
+          <button class="link" id="pFotoRemover" type="button" style="margin-top:4px;">Remover foto</button>
+          <p class="psec-msg" id="msgFoto" role="alert"></p>
         </div>
       </div>
 
@@ -1425,6 +1657,7 @@
       usuarioAtual = conta.usuario;
       mostrarErro('');
       campoSenha.value = '';
+      atualizarFotosNaTela();
       show('inicio');
     } else {
       mostrarErro('Usuário ou senha incorretos.');
@@ -1508,7 +1741,7 @@
   function limparFormsPerfil() {
     ['novoEmail', 'novoTelefone', 'senhaAtual', 'novaSenha', 'confirmarNovaSenha']
       .forEach(id => { document.getElementById(id).value = ''; });
-    ['msgEmail', 'msgTelefone', 'msgSenha'].forEach(id => setPsecMsg(id, '', ''));
+    ['msgEmail', 'msgTelefone', 'msgSenha', 'msgFoto'].forEach(id => setPsecMsg(id, '', ''));
   }
 
   function preencherPerfil() {
@@ -1519,6 +1752,7 @@
     document.getElementById('pUsuario').textContent = conta.usuario;
     document.getElementById('pEmail').textContent = conta.email || '-';
     document.getElementById('pTelefone').textContent = conta.telefone || '-';
+    aplicarFoto(document.getElementById('pAvatar'), conta.foto);
   }
 
   function abrirPerfil() {
@@ -1606,46 +1840,29 @@
     setPsecMsg('msgSenha', 'Senha alterada com sucesso.', 'success');
   });
 
-  /* ===== Notificações: cada página tem a sua, independente das outras ===== */
-  const notificacoes = {
-    vacinas: false,
-    remedios: false,
-    consultas: false
-  };
-
-  const nomesPaginas = {
-    vacinas: 'Vacinas',
-    remedios: 'Medicamentos',
-    consultas: 'Consultas'
-  };
-
+  /* ===== Notificações (caixas de sino das páginas Vacinas, Medicamentos e Consultas) ===== */
+  let notificacoesAtivas = false;
   let toastTimer = null;
 
-  /* Mostra a notificação; quando ativada, o fundo fica magenta */
-  function mostrarToast(texto, ativada) {
+  function mostrarToast(texto) {
     const toast = document.getElementById('toast');
     toast.textContent = texto;
-    toast.classList.toggle('on', ativada);
     toast.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
   }
 
-  /* Cada sino alterna somente o estado da sua própria página */
+  /* Clique ativa ou desativa; todas as caixas de sino acompanham o mesmo estado */
   document.querySelectorAll('.bell-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const pagina = btn.dataset.page;
-      notificacoes[pagina] = !notificacoes[pagina];
-      const ativa = notificacoes[pagina];
+      notificacoesAtivas = !notificacoesAtivas;
 
-      btn.classList.toggle('active', ativa);
-      btn.setAttribute('aria-pressed', String(ativa));
+      document.querySelectorAll('.bell-btn').forEach((b) => {
+        b.classList.toggle('active', notificacoesAtivas);
+        b.setAttribute('aria-pressed', String(notificacoesAtivas));
+      });
 
-      const nome = nomesPaginas[pagina];
-      mostrarToast(
-        ativa ? `Notificações de ${nome} ativadas` : `Notificações de ${nome} desativadas`,
-        ativa
-      );
+      mostrarToast(notificacoesAtivas ? 'Notificações ativadas' : 'Notificações desativadas');
     });
   });
 
@@ -1664,6 +1881,71 @@
     profileWrap.classList.remove('open');
   });
 
+  /* ===== Foto de perfil ===== */
+  const FOTO_PADRAO_SVG = '<svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20" fill="#d9c2b0"/><path d="M18 92c4-22 16-32 32-32s28 10 32 32" fill="#d9c2b0"/></svg>';
+
+  function aplicarFoto(el, foto) {
+    if (!el) return;
+    el.innerHTML = foto ? '<img src="' + foto + '" alt="Foto de perfil">' : FOTO_PADRAO_SVG;
+  }
+
+  /* Atualiza a foto no ícone do cabeçalho e no modal, conforme o usuário logado */
+  function atualizarFotosNaTela() {
+    const conta = getContaAtual();
+    const foto = conta ? conta.foto : null;
+    aplicarFoto(profileBtn, foto);
+    aplicarFoto(document.getElementById('pAvatar'), foto);
+  }
+
+  /* Recorta a imagem em quadrado no centro e reduz para o tamanho indicado (JPEG, leve para o navegador) */
+  function reduzirFoto(arquivo, lado, callback) {
+    const leitor = new FileReader();
+    leitor.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const corte = Math.min(img.width, img.height);
+        const sx = (img.width - corte) / 2;
+        const sy = (img.height - corte) / 2;
+        const c = document.createElement('canvas');
+        c.width = lado;
+        c.height = lado;
+        c.getContext('2d').drawImage(img, sx, sy, corte, corte, 0, 0, lado, lado);
+        callback(c.toDataURL('image/jpeg', 0.85));
+      };
+      img.src = leitor.result;
+    };
+    leitor.readAsDataURL(arquivo);
+  }
+
+  document.getElementById('pFotoInput').addEventListener('change', (e) => {
+    const arquivo = e.target.files[0];
+    if (!arquivo || !usuarioAtual) return;
+
+    if (!arquivo.type.startsWith('image/')) {
+      setPsecMsg('msgFoto', 'Escolha um arquivo de imagem.', 'error');
+      e.target.value = '';
+      return;
+    }
+
+    reduzirFoto(arquivo, 300, (foto) => {
+      try {
+        atualizarConta(usuarioAtual, { foto });
+        atualizarFotosNaTela();
+        setPsecMsg('msgFoto', 'Foto de perfil atualizada.', 'success');
+      } catch (err) {
+        setPsecMsg('msgFoto', 'Não foi possível salvar a foto neste navegador.', 'error');
+      }
+      e.target.value = '';
+    });
+  });
+
+  document.getElementById('pFotoRemover').addEventListener('click', () => {
+    if (!usuarioAtual) return;
+    atualizarConta(usuarioAtual, { foto: null });
+    atualizarFotosNaTela();
+    setPsecMsg('msgFoto', 'Foto removida.', 'success');
+  });
+
   function profileAction(acao) {
     profileWrap.classList.remove('open');
 
@@ -1675,6 +1957,7 @@
   function sair() {
     usuarioAtual = null;
     mostrarErro('');
+    atualizarFotosNaTela();
     show('inicial');
   }
 
@@ -1786,6 +2069,229 @@
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
     window.scrollTo(0, 0);
+    renderizarCadastrosAdmin(id);
+  }
+
+  /* ===== Administrador: dados por usuário (armazenados no navegador) ===== */
+  const ADMIN_ACESSO = { usuario: 'admin', senha: 'admin2026' };
+  const CHAVE_DADOS_ADMIN = 'medcontrol_dados_admin';
+  let adminLogado = false;
+  let admUsuarioSel = null;
+  let admAbaAtual = 'vacinas';
+
+  function lerDadosAdmin() {
+    try { return JSON.parse(localStorage.getItem(CHAVE_DADOS_ADMIN)) || {}; } catch (e) { return {}; }
+  }
+
+  function gravarDadosAdmin(dados) {
+    try { localStorage.setItem(CHAVE_DADOS_ADMIN, JSON.stringify(dados)); } catch (e) {}
+  }
+
+  function registrosDe(usuario) {
+    const d = lerDadosAdmin()[usuario] || {};
+    return {
+      vacinas: d.vacinas || [],
+      medicamentos: d.medicamentos || [],
+      consultas: d.consultas || [],
+      notificacoes: d.notificacoes || []
+    };
+  }
+
+  function adicionarRegistro(usuario, tipo, dados) {
+    const todos = lerDadosAdmin();
+    const r = registrosDe(usuario);
+    r[tipo].push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ...dados, criado_em: new Date().toISOString() });
+    todos[usuario] = r;
+    gravarDadosAdmin(todos);
+  }
+
+  function removerRegistro(usuario, tipo, id) {
+    const todos = lerDadosAdmin();
+    const r = registrosDe(usuario);
+    r[tipo] = r[tipo].filter(i => i.id !== id);
+    todos[usuario] = r;
+    gravarDadosAdmin(todos);
+  }
+
+  function escapar(t) {
+    return String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function dataBr(v) {
+    if (!v) return '';
+    const p = String(v).split('T')[0].split('-');
+    return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : v;
+  }
+
+  const ROTULO_ADMIN = {
+    pendente: 'Pendente', agendada: 'Agendada', aplicada: 'Aplicada', vencida: 'Vencida',
+    realizada: 'Realizada', cancelada: 'Cancelada',
+    vacinas: 'Vacinas', remedios: 'Medicamentos', consultas: 'Consultas'
+  };
+
+  /* ----- Login do administrador ----- */
+  function mostrarBlocoAdmin(bloco) {
+    document.getElementById('admBloqueLogin').style.display = bloco === 'login' ? '' : 'none';
+    document.getElementById('admBloquePainel').style.display = bloco === 'painel' ? '' : 'none';
+  }
+
+  function abrirAdmin() {
+    mostrarBlocoAdmin('login');
+    show('adminTela');
+  }
+
+  function loginAdmin() {
+    const u = document.getElementById('admUsuario').value.trim();
+    const campo = document.getElementById('admSenha');
+    const erro = document.getElementById('admErro');
+
+    if (u === ADMIN_ACESSO.usuario && campo.value === ADMIN_ACESSO.senha) {
+      adminLogado = true;
+      erro.textContent = '';
+      campo.value = '';
+      mostrarBlocoAdmin('painel');
+      show('adminTela');
+      renderAdmUsuarios();
+    } else {
+      erro.textContent = 'Usuário ou senha de administrador incorretos.';
+      campo.value = '';
+      campo.focus();
+    }
+  }
+
+  document.getElementById('admSenha').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') loginAdmin();
+  });
+
+  function sairAdmin() {
+    adminLogado = false;
+    admUsuarioSel = null;
+    document.getElementById('admUsuario').value = '';
+    document.getElementById('admErro').textContent = '';
+    mostrarBlocoAdmin('login');
+    show('inicial');
+  }
+
+  /* ----- Painel: lista de usuários e cadastro ----- */
+  function renderAdmUsuarios() {
+    const box = document.getElementById('admListaUsuarios');
+    box.innerHTML = '';
+    getTodasContas().forEach((c) => {
+      const b = document.createElement('button');
+      b.className = 'adm-usuario' + (c.usuario === admUsuarioSel ? ' sel' : '');
+      b.innerHTML = '<strong>' + escapar(c.nome) + '</strong><span>Usuário: ' + escapar(c.usuario) + '</span>';
+      b.addEventListener('click', () => selecionarAdmUsuario(c.usuario, c.nome));
+      box.appendChild(b);
+    });
+  }
+
+  function selecionarAdmUsuario(usuario, nome) {
+    admUsuarioSel = usuario;
+    document.getElementById('admTitulo').textContent = nome + ' (' + usuario + ')';
+    document.getElementById('admAviso').style.display = 'none';
+    document.getElementById('admConteudo').style.display = '';
+    renderAdmUsuarios();
+    trocarAdmAba('vacinas');
+  }
+
+  function trocarAdmAba(aba) {
+    admAbaAtual = aba;
+    document.querySelectorAll('.adm-aba').forEach(b => b.classList.toggle('ativa', b.dataset.aba === aba));
+    document.querySelectorAll('.adm-form').forEach(f => {
+      f.style.display = f.dataset.form === aba ? 'block' : 'none';
+    });
+    renderAdmRegistros();
+  }
+
+  function salvarAdm(e, tipo) {
+    e.preventDefault();
+    if (!admUsuarioSel) {
+      mostrarToast('Selecione um usuário na lista antes de salvar.');
+      return;
+    }
+
+    const dados = Object.fromEntries(new FormData(e.target).entries());
+    if (tipo === 'notificacoes') dados.mensagem = dados.mensagem.trim();
+
+    adicionarRegistro(admUsuarioSel, tipo, dados);
+    e.target.reset();
+    renderAdmRegistros();
+    mostrarToast(tipo === 'notificacoes' ? 'Aviso enviado ao usuário.' : 'Informação cadastrada.');
+  }
+
+  function descreverAdm(tipo, it) {
+    if (tipo === 'vacinas') {
+      return '<strong>' + escapar(it.nome) + '</strong> - ' + escapar(it.dose) +
+        ' <em>' + escapar(ROTULO_ADMIN[it.status] || it.status) + '</em><br>' +
+        '<small>Prevista: ' + escapar(dataBr(it.data_prevista)) + (it.local_unidade ? ' | ' + escapar(it.local_unidade) : '') + '</small>';
+    }
+    if (tipo === 'medicamentos') {
+      return '<strong>' + escapar(it.nome) + '</strong> - ' + escapar(it.dosagem) + '<br>' +
+        '<small>Horário: ' + escapar(it.horario) + (it.observacoes ? ' | ' + escapar(it.observacoes) : '') + '</small>';
+    }
+    if (tipo === 'consultas') {
+      return '<strong>' + escapar(it.profissional) + '</strong> - ' + escapar(it.especialidade) +
+        ' <em>' + escapar(ROTULO_ADMIN[it.status] || it.status) + '</em><br>' +
+        '<small>' + escapar(it.local_nome) + ' | ' + escapar((it.data_hora || '').replace('T', ' ')) +
+        (it.observacoes ? ' | ' + escapar(it.observacoes) : '') + '</small>';
+    }
+    return '<strong>' + escapar(ROTULO_ADMIN[it.modulo] || it.modulo) + '</strong><br><small>' + escapar(it.mensagem) + '</small>';
+  }
+
+  function renderAdmRegistros() {
+    const box = document.getElementById('admRegistros');
+    if (!admUsuarioSel) { box.innerHTML = ''; return; }
+    const lista = registrosDe(admUsuarioSel)[admAbaAtual] || [];
+    if (lista.length === 0) {
+      box.innerHTML = '<p class="adm-vazio">Nenhum registro nesta categoria.</p>';
+      return;
+    }
+    box.innerHTML = lista.map(it =>
+      '<div class="adm-registro"><div>' + descreverAdm(admAbaAtual, it) + '</div>' +
+      '<button class="adm-excluir" onclick="excluirAdm(\'' + it.id + '\')">Excluir</button></div>'
+    ).join('');
+  }
+
+  function excluirAdm(id) {
+    removerRegistro(admUsuarioSel, admAbaAtual, id);
+    renderAdmRegistros();
+    mostrarToast('Registro excluído.');
+  }
+
+  /* ----- Telas do usuário: mostra o que o administrador cadastrou para ele ----- */
+  function blocoAdm(titulo, itens) {
+    if (!itens.length) return '';
+    return '<div class="adm-bloco"><h3>' + titulo + '</h3>' +
+      itens.map(t => '<div class="adm-item-usuario">' + t + '</div>').join('') + '</div>';
+  }
+
+  function renderizarCadastrosAdmin(id) {
+    if (!['vacinas', 'remedios', 'consultas'].includes(id) || !usuarioAtual) return;
+
+    const secao = document.getElementById(id);
+    let box = secao.querySelector('.adm-extra-usuario');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'adm-extra-usuario';
+      secao.querySelector('.content').appendChild(box);
+    }
+
+    const r = registrosDe(usuarioAtual);
+    const avisos = modulo => r.notificacoes.filter(n => n.modulo === modulo).map(n => descreverAdm('notificacoes', n));
+    let html = '';
+
+    if (id === 'vacinas') {
+      html = blocoAdm('Vacinas cadastradas pelo administrador', r.vacinas.map(v => descreverAdm('vacinas', v))) +
+             blocoAdm('Avisos', avisos('vacinas'));
+    } else if (id === 'remedios') {
+      html = blocoAdm('Medicamentos cadastrados pelo administrador', r.medicamentos.map(m => descreverAdm('medicamentos', m))) +
+             blocoAdm('Avisos', avisos('remedios'));
+    } else if (id === 'consultas') {
+      html = blocoAdm('Consultas cadastradas pelo administrador', r.consultas.map(c => descreverAdm('consultas', c))) +
+             blocoAdm('Avisos', avisos('consultas'));
+    }
+
+    box.innerHTML = html;
   }
 </script>
 
